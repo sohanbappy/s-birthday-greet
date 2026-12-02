@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Dr. Sumaiya Mam!</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: #fff;
+    background: linear-gradient(-45deg, #3a1c71, #d76d77, #8e2de2, #1d2671);
+    background-size: 400% 400%;
+    animation: bg 14s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+  @keyframes bg { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    width: min(640px, 100%);
+    padding: 28px 22px;
+    text-align: center;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    animation: pop .8s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+
+  .cake { font-size: 56px; display: inline-block; animation: wiggle 2s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) scale(1.1); } }
+
+  h1 { font-size: clamp(28px, 7vw, 48px); text-shadow: 0 3px 10px rgba(0,0,0,.3); }
+  h1 span { display: inline-block; white-space: pre; animation: bounce 1.6s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  #name {
+    margin: 6px 0 12px;
+    font-size: clamp(30px, 7.4vw, 52px);
+    color: #ffe66d;
+    overflow-wrap: anywhere;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow { from { text-shadow: 0 0 6px #ffb347; } to { text-shadow: 0 0 24px #ff6b6b, 0 0 40px #ffb347; } }
+
+  #message { color: #c8f7c5; min-height: 3.2em; line-height: 1.6; font-size: 17px; margin-bottom: 18px; }
+
+  /* Slider */
+  .slider { position: relative; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; background: #0003; }
+  .track { display: flex; height: 100%; transition: transform .7s ease; }
+  .slide { position: relative; min-width: 100%; height: 100%; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .caption { position: absolute; inset: auto 0 0 0; padding: 26px 12px 28px; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+  .nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: rgba(255,255,255,.8); color: #333; font-size: 22px; cursor: pointer;
+  }
+  #prev { left: 10px; } #next { right: 10px; }
+  .dots { position: absolute; bottom: 8px; width: 100%; display: flex; justify-content: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #fff8; cursor: pointer; }
+  .dot { position: relative; }
+  .dot::before { content: ""; position: absolute; inset: -7px -4px; }
+  .dot.active { background: #ffe66d; transform: scale(1.3); }
+
+  .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+  .btn { padding: 10px 16px; border: 0; border-radius: 30px; font: inherit; font-size: 15px; background: #ffe66d; color: #3a1c71; font-weight: bold; cursor: pointer; }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+  .balloon {
+    position: fixed; bottom: -140px; width: 55px; height: 70px; z-index: 1;
+    border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+    opacity: .85; pointer-events: none;
+    animation: rise linear infinite;
+  }
+  .balloon::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 55px; background: #fff9; }
+  @keyframes rise { to { transform: translate(40px, -125vh) rotate(12deg); } }
+
+  /* Mobile */
+  .slider { touch-action: pan-y; }
+  .btn, .nav, .dot { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+  @media (max-width: 480px) {
+    body { padding: 12px 10px; }
+    .card { padding: 20px 14px; border-radius: 18px; }
+    .cake { font-size: 44px; }
+    #name { font-size: 7.4vw; white-space: nowrap; }
+    #message { font-size: 15px; margin-bottom: 14px; }
+    .slider { aspect-ratio: 4/5; max-height: 55vh; width: 100%; }
+    .nav { width: 36px; height: 36px; font-size: 20px; }
+    #prev { left: 6px; } #next { right: 6px; }
+    .controls { margin-top: 14px; }
+    .btn { width: 100%; min-height: 48px; font-size: 16px; }
+    .balloon { width: 36px; height: 46px; opacity: .7; }
+    .balloon::after { height: 36px; }
+  }
+
+  /* Phone held sideways */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .card { padding: 14px; }
+    .cake { display: none; }
+    h1 { font-size: 26px; }
+    #name { font-size: 32px; margin: 2px 0 6px; }
+    .slider { aspect-ratio: auto; height: 70vh; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::after { animation: none !important; transition: none !important; }
+    .balloon, #confetti { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<main class="card">
+  <div class="cake">🎂</div>
+  <h1 id="title" aria-label="Happy Birthday">Happy Birthday</h1>
+  <h2 id="name">Dr. Sumaiya, Mam&nbsp;💐</h2>
+  <p id="message"></p>
+
+  <div class="slider" id="slider">
+    <div class="track" id="track"></div>
+    <button class="nav" id="prev" aria-label="Previous photo">‹</button>
+    <button class="nav" id="next" aria-label="Next photo">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="celebrate">🎉 Celebrate</button>
+  </div>
+</main>
+
+<script>
+/* ========= EDIT HERE ========= */
+const MESSAGE = "Happy Birthday! Wishing you a lifetime of good health, a heart full of kindness, a soul grounded in humility, and a life filled with endless blessings. May Allah always guide, protect, and bless you. Stay kind, stay humble, and keep shining! ❤️";
+// Put your photos in the "photos" folder as 1.jpg ... 7.jpg.
+// A colorful placeholder shows for any photo that is missing.
+const SLIDES = [
+  { src: "photos/1.jpg", caption: "Let's explore", fallback: ["🎉", "#ff6b6b", "#ffb347"] },
+  { src: "photos/2.jpg", caption: "A new chapter!", fallback: ["🎁", "#4facfe", "#00c6a7"] },
+  { src: "photos/3.jpg", caption: "Stay awesome, always, specially after 6 PM", fallback: ["🥳", "#a18cd1", "#f78ca0"] },
+  { src: "photos/4.jpg", caption: "Push your limit", fallback: ["🌟", "#243b55", "#8e2de2"] },
+  { src: "photos/5.jpg", caption: "Keep shining", fallback: ["🎂", "#f857a6", "#ff5858"] },
+  { src: "photos/6.jpg", caption: "It's just the start", fallback: ["💝", "#11998e", "#38ef7d"] },
+  { src: "photos/7.jpg", caption: "Be the reason for other's happiness", fallback: ["🌷", "#ee9ca7", "#7f53ac"] }
+];
+/* ============================= */
+
+function placeholder(emoji, c1, c2) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400">
+    <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="640" height="400" fill="url(#g)"/>
+    <text x="320" y="230" font-size="140" text-anchor="middle">${emoji}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const $ = id => document.getElementById(id);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Bouncing title letters */
+$("title").innerHTML = [..."Happy Birthday"]
+  .map((ch, i) => `<span aria-hidden="true" style="animation-delay:${i * 0.08}s">${ch}</span>`).join("");
+
+/* Typewriter message */
+const chars = [...MESSAGE];
+let typed = 0;
+(function type() {
+  typed = reduceMotion ? chars.length : typed + 1;
+  $("message").textContent = chars.slice(0, typed).join("");
+  if (typed < chars.length) setTimeout(type, 40);
+})();
+
+/* Image slider */
+let current = 0, timer;
+function build() {
+  SLIDES.forEach((s, i) => {
+    const slide = document.createElement("div");
+    slide.className = "slide";
+    const img = document.createElement("img");
+    img.onerror = () => { img.onerror = null; img.src = placeholder(...s.fallback); };
+    img.src = s.src;
+    img.alt = s.caption;
+    const cap = document.createElement("div");
+    cap.className = "caption";
+    cap.textContent = s.caption;
+    slide.append(img, cap);
+    $("track").append(slide);
+
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.setAttribute("aria-label", "Photo " + (i + 1));
+    dot.onclick = () => go(i);
+    $("dots").append(dot);
+  });
+  go(0);
+}
+function go(i) {
+  current = (i + SLIDES.length) % SLIDES.length;
+  $("track").style.transform = `translateX(-${current * 100}%)`;
+  [...$("dots").children].forEach((d, j) => d.classList.toggle("active", j === current));
+  clearInterval(timer);
+  if (!reduceMotion) timer = setInterval(() => go(current + 1), 3500);
+}
+$("prev").onclick = () => go(current - 1);
+$("next").onclick = () => go(current + 1);
+
+let touchX = null;
+$("slider").addEventListener("touchstart", e => touchX = e.touches[0].clientX, { passive: true });
+$("slider").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+});
+
+/* Balloons */
+["#ff6b6b", "#ffe66d", "#4ecdc4", "#a29bfe", "#fd79a8", "#55efc4", "#74b9ff", "#fab1a0"].forEach((color, i) => {
+  const b = document.createElement("div");
+  b.className = "balloon";
+  b.style.cssText = `left:${i * 12.5 + Math.random() * 6}%;background:${color};animation-duration:${9 + Math.random() * 8}s;animation-delay:${Math.random() * 7}s`;
+  document.body.append(b);
+});
+
+/* Confetti */
+const canvas = $("confetti"), ctx = canvas.getContext("2d");
+let pieces = [], running = false;
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener("resize", resize);
+resize();
+
+function burst() {
+  if (reduceMotion) return;
+  for (let i = 0; i < 180; i++) {
+    pieces.push({
+      x: canvas.width / 2, y: canvas.height / 3,
+      vx: (Math.random() - .5) * 16, vy: Math.random() * -13 - 2,
+      size: Math.random() * 8 + 5, angle: Math.random() * 6,
+      color: `hsl(${Math.random() * 360}, 90%, 60%)`
+    });
+  }
+  if (!running) { running = true; draw(); }
+}
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pieces = pieces.filter(p => p.y < canvas.height + 20);
+  for (const p of pieces) {
+    p.vy += .25; p.vx *= .99; p.vy = Math.min(p.vy, 4);
+    p.x += p.vx; p.y += p.vy; p.angle += .15;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    ctx.restore();
+  }
+  if (pieces.length) requestAnimationFrame(draw); else running = false;
+}
+$("celebrate").onclick = burst;
+
+build();
+burst();
+</script>
+</body>
+</html>
